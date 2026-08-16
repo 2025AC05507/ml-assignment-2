@@ -1,7 +1,5 @@
 # Machine Learning Assignment 2 — Multi-Model Classification with Streamlit
 
-> BITS Pilani WILP · M.Tech (AIML/DSE) · Machine Learning · Assignment 2 (15 Marks)
-
 An end-to-end classification project that trains **five** machine-learning models
 on a public dataset, evaluates each with **six** metrics, and serves an
 **interactive Streamlit web app** for exploring the results. The app is deployed
@@ -21,7 +19,7 @@ The goal of this assignment is to implement and compare multiple classification
 algorithms on the same dataset, quantify their performance with standard metrics,
 and expose the trained models through a usable web interface.
 
-## b. Dataset Description  *(1 mark)*
+## b. Dataset Description
 
 | Property | Value |
 |---|---|
@@ -57,10 +55,9 @@ following plots into `results/`:
 
 There are **no missing values**, so no imputation is required.
 
-## c. GitHub Repository Link  *(1 mark)*
+## c. GitHub Repository Link
 
-> **Repository:** `https://github.com/<your-username>/ml-assignment-2`
-> *(replace with your actual public repository URL)*
+> **Repository:** https://github.com/2025AC05507/ml-assignment-2
 
 Repository structure:
 
@@ -90,7 +87,7 @@ ml-assignment-2/
     └── random_forest.joblib / .pkl
 ```
 
-## d. Models Used  *(5 marks)*
+## d. Models Used
 
 Five classification models are trained on the **same** dataset using identical
 train/test splits (`test_size=0.2`, `stratify=y`, `random_state=42`). Each model
@@ -120,7 +117,7 @@ For every model the following six metrics are computed on the test split:
 | Naive Bayes | 0.635 | 0.861 | **0.920** | 0.493 | 0.642 | 0.403 |
 | Random Forest (Ensemble) | **0.858** | **0.910** | 0.882 | **0.907** | **0.894** | **0.678** |
 
-### Observations  *(3 marks)*
+### Observations
 
 | ML Model Name | Observation about model performance |
 |---|---|
@@ -172,8 +169,7 @@ The deployed app (`app.py`) implements every required feature:
 
 ## Live Streamlit App Link
 
-> **Live app:** `https://<your-app-name>.streamlit.app`
-> *(replace with your actual deployed Streamlit Community Cloud URL)*
+> **Live app:** https://ml-assignment-2-irevwh4xpk6jm5eyhctved.streamlit.app/
 
 ### Deploy on Streamlit Community Cloud
 
@@ -192,34 +188,6 @@ The deployed app (`app.py`) implements every required feature:
   library versions listed in `requirements.txt` (Streamlit Cloud installs
   exactly these), otherwise unpickling may warn or fail. Re-run
   `python model/train.py` inside a fresh venv created from `requirements.txt`.
-- **Number of models:** the assignment text says "6 ML models" but lists **five**
-  (Logistic Regression, Decision Tree, kNN, Naive Bayes, Random Forest). This has
-  been confirmed as a typo — **five models** are implemented as listed.
+- **Number of models:** the assignment lists **five**
+  (Logistic Regression, Decision Tree, kNN, Naive Bayes, Random Forest).
 
-## Running / capturing on the BITS Virtual Lab (1 mark)
-
-The BITS VM is **Rocky Linux 9.5 (AWS)**. Some ML libraries are not preinstalled.
-
-```bash
-# In the VM terminal
-sudo dnf install -y git            # if git is missing
-git clone https://github.com/<your-username>/ml-assignment-2.git
-cd ml-assignment-2
-pip install -r requirements.txt
-python download_data.py
-python model/train.py              # shows live training logs + metrics table
-streamlit run app.py              # opens the interactive app
-hostname                          # prints Cloud@<your-BITS-ID> — keep this visible
-```
-
-For the screenshot: split the screen with the **terminal (showing `hostname` /
-training logs)** on one side and the **running Streamlit app** on the other, so
-your BITS ID is visible as proof of execution.
-
-## Final Submission Checklist (single PDF, e.g. `BITSID_ML_Assignment2.pdf`)
-
-1. ☐ GitHub repository link (public; real commit history)
-2. ☐ Live Streamlit Community Cloud app link (opens interactive frontend)
-3. ☐ BITS Virtual Lab execution screenshot (BITS ID visible)
-4. ☐ This README content (problem, dataset, models, comparison table + observations)
-5. ☐ Comparison table filled with actual numbers from `model/metrics.csv`
